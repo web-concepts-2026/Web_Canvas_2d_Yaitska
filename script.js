@@ -1,5 +1,5 @@
 const canvas = document.getElementById('canvas');
-const ctx = canvas.getContext('2d');
+const pen = canvas.getContext('2d');
 const drawBtn = document.getElementById('draw-btn');
 const eraseBtn = document.getElementById('erase-btn');
 const stampBtn = document.getElementById('stamp-btn');
@@ -12,24 +12,24 @@ let tool = "draw"
 let isDrawing = false;
 let history = [];
 
-ctx.fillStyle = '#ffffff';
-ctx.fillRect(0, 0, canvas.width, canvas.height);
+pen.fillStyle = '#ffffff';
+pen.fillRect(0, 0, canvas.width, canvas.height);
 saveState();
 
 function saveState() {
-    history.push(ctx.getImageData(0,0, canvas.width, canvas.height));
+    history.push(pen.getImageData(0,0, canvas.width, canvas.height));
 }
 
 undoBtn.onclick = function() {
     if (history.length > 1) {
         history.pop();
-        ctx.putImageData(history[history.length - 1], 0, 0);
+        pen.putImageData(history[history.length - 1], 0, 0);
     }
 }
 
 cleanBtn.onclick = function() {
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    pen.fillStyle = '#ffffff';
+    pen.fillRect(0, 0, canvas.width, canvas.height);
     saveState();
 }
 
@@ -46,11 +46,11 @@ eraseBtn.onclick = function() {selectTool('erase', eraseBtn)};
 stampBtn.onclick = function() {selectTool('stamp', stampBtn)};
 
 function drawStar(x,y){
-    ctx.fillStyle = colorPicker.value
-    ctx.font = '20px Arial';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText("*", x, y);
+    pen.fillStyle = colorPicker.value
+    pen.font = '20px Arial';
+    pen.textAlign = 'center';
+    pen.textBaseline = 'middle';
+    pen.fillText("*", x, y);
 }
 
 canvas.onmousedown = function (e) {
@@ -64,8 +64,8 @@ canvas.onmousedown = function (e) {
         return;
     }
     isDrawing = true;
-    ctx.beginPath();
-    ctx.moveTo(x, y);
+    pen.beginPath();
+    pen.moveTo(x, y);
 };
 
 canvas.onmousemove = function (e) {
@@ -75,12 +75,12 @@ canvas.onmousemove = function (e) {
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
 
-    ctx.lineWidth = sizeSlider.value;
-    ctx.lineCap = 'round';
-    ctx.strokeStyle = tool === 'erase' ? '#ffffff' : colorPicker.value;
+    pen.lineWidth = sizeSlider.value;
+    pen.lineCap = 'round';
+    pen.strokeStyle = tool === 'erase' ? '#ffffff' : colorPicker.value;
 
-    ctx.lineTo(x, y);
-    ctx.stroke();
+    pen.lineTo(x, y);
+    pen.stroke();
 };
 
 canvas.onmouseup = function () {

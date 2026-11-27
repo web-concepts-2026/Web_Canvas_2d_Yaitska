@@ -8,29 +8,22 @@
 </head>
 <body>
     <div class="canvas-container">
-        <div class="sidebar">
-        <button id="draw-btn" class="tool-btn active" title="Draw">D</button>
-        <button id="erase-btn" class="tool-btn active" title="Erase">E</button>
-        <button id="stamp-btn" class="tool-btn active" title="Stamp">*</button>
+        <div class="tools">
+        <button id="draw-btn" title="Draw">D</button>
+        <button id="erase-btn" title="Erase">E</button>
+        <button id="stamp-btn" title="Stamp">*</button>
         <button id="undo-btn" title="Undo">↺</button>
         <button id="clean-btn" title="Clean">C</button>
     </div>
-    <div class="main">
-        <div class="topbar">
-            <div class="control-box">
-                <strong>min</strong>
+        <div>
+            <div class="main">
+                <span>min</span>
                 <input type="range" id="size-slider" min="1" max="50" value="5">
-                <strong>max</strong>
-            </div>
-
-            <div class="control-box">
-                <label for="color-picker">Color:</label>
+                <span>max</span>
                 <input type="color" id="color-picker" value="#000000">
             </div>
+            <canvas id="canvas" width="700" height="500"></canvas>
         </div>
-
-        <canvas id="canvas" width="700" height="500"></canvas>
-    </div>
     </div>
 
 <script src="script.js"></script>
