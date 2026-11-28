@@ -1,5 +1,3 @@
-const canvas = document.getElementById('canvas');
-const pen = canvas.getContext('2d');
 const drawBtn = document.getElementById('draw-btn');
 const eraseBtn = document.getElementById('erase-btn');
 const stampBtn = document.getElementById('stamp-btn');
@@ -7,6 +5,8 @@ const undoBtn = document.getElementById('undo-btn');
 const cleanBtn = document.getElementById('clean-btn');
 const sizeSlider = document.getElementById('size-slider');
 const colorPicker = document.getElementById('color-picker');
+const canvas = document.getElementById('canvas');
+const pen = canvas.getContext('2d');
 
 let tool = "draw"
 let isDrawing = false;
@@ -14,9 +14,9 @@ let history = [];
 
 pen.fillStyle = '#ffffff';
 pen.fillRect(0, 0, canvas.width, canvas.height);
-saveState();
+Save();
 
-function saveState() {
+function Save() {
     history.push(pen.getImageData(0,0, canvas.width, canvas.height));
 }
 
@@ -30,7 +30,7 @@ undoBtn.onclick = function() {
 cleanBtn.onclick = function() {
     pen.fillStyle = '#ffffff';
     pen.fillRect(0, 0, canvas.width, canvas.height);
-    saveState();
+    Save();
 }
 
 function selectTool(newTool, btn) {
@@ -60,7 +60,7 @@ canvas.onmousedown = function (e) {
 
     if (tool === 'stamp') {
         drawStar(x, y);
-        saveState();
+        Save();
         return;
     }
     isDrawing = true;
@@ -86,5 +86,7 @@ canvas.onmousemove = function (e) {
 canvas.onmouseup = function () {
     if (!isDrawing) return;
     isDrawing = false;
-    saveState();
+    Save();
 };
+
+// використовувала ші для багів та якщо щось не працювало
